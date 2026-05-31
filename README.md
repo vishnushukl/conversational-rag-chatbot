@@ -52,6 +52,26 @@ curl -X POST http://localhost:8000/reset \
   -H "Content-Type: application/json" -d '{"session_id":"s1"}'
 ```
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+45 tests, no real API calls (the OpenAI client and DuckDuckGo are mocked):
+
+- **tools** — calculator happy paths + rejection of `1/0`, `__import__`, `eval`,
+  type errors, bare names; datetime; web-search formatting / empty / network-error.
+- **RAG** — chunking (overlap, whitespace, empty), text + PDF reading,
+  ingest→retrieve round-trip, empty-file rejection. Each RAG test gets a clean
+  collection so results are deterministic.
+- **agent loop** — plain reply, multi-turn history, single + multi-round tool
+  calls, unknown tool, **malformed tool arguments** (regression test), RAG
+  context injection, session reset.
+- **HTTP API** — `/health`, `/chat` streaming + empty-message rejection,
+  `/upload` success + bad-extension rejection, `/reset` — via FastAPI TestClient.
+
 ## How it works
 
 ```

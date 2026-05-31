@@ -1,0 +1,5 @@
+# Test/dev dependencies (install with: pip install -r requirements-dev.txt)
+-r requirements.txt
+pytest==9.0.3
+httpx==0.28.1        # used by FastAPI's TestClient
+reportlab==4.4.4     # used only to synthesize a PDF in the RAG test
