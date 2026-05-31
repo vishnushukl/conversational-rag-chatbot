@@ -48,7 +48,15 @@ def _run_tool_calls(tool_calls) -> list[dict]:
         except json.JSONDecodeError:
             args = {}
         impl = tools.TOOL_IMPLS.get(name)
-        output = impl(args) if impl else f"Unknown tool: {name}"
+        if impl is None:
+            output = f"Unknown tool: {name}"
+        else:
+            try:
+                output = impl(args)
+            except Exception as e:
+                # Don't crash the request on a bad/missing argument — hand the
+                # error back so the model can correct itself or apologise.
+                output = f"Tool '{name}' failed: {e}"
         results.append(
             {"role": "tool", "tool_call_id": call.id, "name": name, "content": output}
         )
