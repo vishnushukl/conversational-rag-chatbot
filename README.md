@@ -59,7 +59,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-45 tests, no real API calls (the OpenAI client and DuckDuckGo are mocked):
+44 tests, no real API calls (the OpenAI client and DuckDuckGo are mocked):
 
 - **tools** — calculator happy paths + rejection of `1/0`, `__import__`, `eval`,
   type errors, bare names; datetime; web-search formatting / empty / network-error.
